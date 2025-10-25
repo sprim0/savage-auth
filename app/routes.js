@@ -120,3 +120,5 @@ function isLoggedIn(req, res, next) {
 
   res.redirect('/');
 }
+
+// completed with the help of Michael Kazin
