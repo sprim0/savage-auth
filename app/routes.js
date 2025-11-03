@@ -9,11 +9,16 @@ module.exports = function (app, passport, db) {
 
   // PROFILE SECTION =========================
   app.get('/profile', isLoggedIn, function (req, res) {
-    db.collection('messages').find().toArray((err, result) => {
+    db.collection('diary').find().toArray((err, result) => {
       if (err) return console.log(err)
+     const current = result.find((item) => item.date === decodeURIComponent(req.query.date))
+        console.log(current)
       res.render('profile.ejs', {
         user: req.user,
-        messages: result
+        messages: result,
+        current: current
+// result 
+        
       })
     })
   });
@@ -28,11 +33,16 @@ module.exports = function (app, passport, db) {
 
   // message board routes ===============================================================
 
-  app.post('/messages', (req, res) => {
-    db.collection('messages').save({ name: req.body.name, msg: req.body.msg, thumbUp: 0, thumbDown: 0 }, (err, result) => {
+  app.post('/createDiaryEntry', (req, res) => {
+    db.collection('diary').findOneAndUpdate(
+      {date: req.body.date},
+      { $set: { entry1: req.body.entry1, entry2: req.body.entry2, entry3: req.body.entry3, entry4: req.body.entry4, date: req.body.date}},
+      {upsert:true}, //upsert tells the object if you can't find a matching record, create a new one.
+      (err, result) => { //date is storing the 'date' (from profile.ejs) in the database
       if (err) return console.log(err)
       console.log('saved to database')
-      res.redirect('/profile')
+      // res.redirect('/profile')
+      res.redirect(`/profile?date=${encodeURIComponent(req.body.date)}`)
     })
   })
 
@@ -42,7 +52,7 @@ module.exports = function (app, passport, db) {
       //checking if thumb is true or false. If true +1, if false -1
       req.body.thumbUp + 1 :
       req.body.thumbDown - 1;
-    db.collection('messages')
+    db.collection('diary')
       .findOneAndUpdate({ name: req.body.name, msg: req.body.msg }, {
         $set: {
           thumbUp: thumbValue
@@ -57,7 +67,7 @@ module.exports = function (app, passport, db) {
   })
 
   app.delete('/messages', (req, res) => {
-    db.collection('messages').findOneAndDelete({ name: req.body.name, msg: req.body.msg }, (err, result) => {
+    db.collection('diary').findOneAndDelete({ name: req.body.name, msg: req.body.msg }, (err, result) => {
       if (err) return res.send(500, err)
       res.send('Message deleted!')
     })
@@ -122,3 +132,4 @@ function isLoggedIn(req, res, next) {
 }
 
 // completed with the help of Michael Kazin
+// bugs on line 40 and line 44 fixed with claude.ai

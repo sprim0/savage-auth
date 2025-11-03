@@ -4,7 +4,7 @@
 // get all the tools we need
 var express  = require('express');
 var app      = express();
-var port     = process.env.PORT || 8080;
+var port     = process.env.PORT || 9080;
 const MongoClient = require('mongodb').MongoClient
 var mongoose = require('mongoose');
 var passport = require('passport');
@@ -19,6 +19,8 @@ var configDB = require('./config/database.js');
 
 var db
 
+const url = "mongodb+srv://sherrellprimo_db_user:1GLQTaDPIc2ogRAB@cluster0.wajnrkv.mongodb.net/diary?appName=Cluster0"; //input my personal DB
+
 // configuration ===============================================================
 mongoose.connect(configDB.url, (err, database) => {
   if (err) return console.log(err)
@@ -26,7 +28,7 @@ mongoose.connect(configDB.url, (err, database) => {
   require('./app/routes.js')(app, passport, db);
 }); // connect to our database
 
-require('./config/passport')(passport); // pass passport for configuration
+require('./config/passport.js')(passport); // pass passport for configuration
 
 // set up our express application
 app.use(morgan('dev')); // log every request to the console

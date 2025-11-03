@@ -1,6 +1,6 @@
 // config/database.js
 module.exports = {
 
-    'url' : 'mongodb+srv://demo:demo@cluster0.q2ojb.mongodb.net/myFirstDatabase?retryWrites=true&w=majority', 
-    'dbName': 'demo'
+    'url' : 'mongodb+srv://sherrellprimo_db_user:1GLQTaDPIc2ogRAB@cluster0.wajnrkv.mongodb.net/diary?appName=Cluster0', 
+    'dbName': 'diary'
 };
